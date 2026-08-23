@@ -10,7 +10,7 @@ function App() {
   // GET all notes
   const fetchNotes = async () => {
     try {
-      const response = await fetch("http://localhost:3000/notes");
+      const response = await fetch("https://note-app-backend-f5pq.onrender.com/notes");
 
       const data = await response.json();
 
@@ -25,7 +25,7 @@ function App() {
   // CREATE note
   const createNote = async () => {
     try {
-      const response = await fetch("http://localhost:3000/notes", {
+      const response = await fetch("https://note-app-backend-f5pq.onrender.com/notes", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -52,7 +52,7 @@ function App() {
   };
   const deleteNote = async (id) => {
   try {
-    const response = await fetch(`http://localhost:3000/notes/${id}`, {
+    const response = await fetch(`https://note-app-backend-f5pq.onrender.com/notes/${id}`, {
       method: "DELETE",
     });
 
@@ -75,7 +75,7 @@ const editNote = (note) => {
 const updateNote = async () => {
   try {
     const response = await fetch(
-      `http://localhost:3000/notes/${editingId}`,
+      `https://note-app-backend-f5pq.onrender.com/notes/${editingId}`,
       {
         method: "PUT",
         headers: {
@@ -104,7 +104,7 @@ const updateNote = async () => {
 const togglePin = async (id) => {
   try {
     const response = await fetch(
-      `http://localhost:3000/notes/${id}/pin`,
+      `https://note-app-backend-f5pq.onrender.com/notes/${id}/pin`,
       {
         method: "PATCH",
       }
@@ -128,7 +128,7 @@ const searchNotes = async () => {
     }
 
     const response = await fetch(
-      `http://localhost:3000/notes/search?query=${search}`
+      `https://note-app-backend-f5pq.onrender.com/notes/search?query=${search}`
     );
 
     const data = await response.json();
